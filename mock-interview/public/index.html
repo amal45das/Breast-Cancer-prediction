@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Mock Interview</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <h1>AI Mock Interview</h1>
+      <p class="subtitle">Practice interviews with instant feedback</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="setup" id="setup">
+      <div class="card">
+        <h2>Setup</h2>
+        <div class="grid">
+          <label>
+            <span>Role</span>
+            <select id="role">
+              <option value="frontend">Frontend Engineer</option>
+              <option value="backend">Backend Engineer</option>
+              <option value="data-science">Data Scientist</option>
+              <option value="product-manager">Product Manager</option>
+            </select>
+          </label>
+          <label>
+            <span>Level</span>
+            <select id="level">
+              <option value="junior">Junior</option>
+              <option value="mid" selected>Mid</option>
+              <option value="senior">Senior</option>
+            </select>
+          </label>
+          <label>
+            <span>Questions</span>
+            <select id="numQuestions">
+              <option value="3">3</option>
+              <option value="5" selected>5</option>
+              <option value="8">8</option>
+            </select>
+          </label>
+        </div>
+        <button id="startBtn" class="primary">Start Interview</button>
+        <p class="hint">Tip: Set OPENAI_API_KEY on the server for AI-powered evaluation. Otherwise a local heuristic will be used.</p>
+      </div>
+    </section>
+
+    <section class="interview hidden" id="interview">
+      <div class="layout">
+        <div class="chat" id="chat">
+          <div class="messages" id="messages"></div>
+          <div class="composer">
+            <textarea id="answerInput" rows="3" placeholder="Type your answer... (Shift+Enter for newline)"></textarea>
+            <div class="actions">
+              <button id="sendBtn" class="primary">Send Answer</button>
+              <button id="endBtn" class="muted">End Interview</button>
+            </div>
+          </div>
+        </div>
+        <aside class="sidebar">
+          <div class="card">
+            <h3>Progress</h3>
+            <div id="progress">0 / 0</div>
+          </div>
+          <div class="card">
+            <h3>Scores</h3>
+            <ul id="scores"></ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <small>Built for practice. Do not share sensitive info.</small>
+    </div>
+  </footer>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
